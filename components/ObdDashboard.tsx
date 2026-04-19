@@ -636,13 +636,13 @@ export function ObdDashboard() {
         >
           <ArcGauge
             label="Tachometer"
-            sublabel="RPM"
+            sublabel="kRPM"
             value={packet?.rpm}
             min={0}
             max={GAUGE_RPM_MAX}
             majorStep={1000}
             accent="amber"
-            format={(v) => String(Math.round(v))}
+            format={(v) => (v / 1000).toFixed(1)}
           />
           <ArcGauge
             label="Speed"
